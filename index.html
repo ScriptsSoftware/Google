@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Google</title>
+    <style>
+        *{margin:0;padding:0;box-sizing:border-box;}
+        body,html{height:100vh;width:100vw;overflow:hidden;background:#fff;}
+        iframe{width:100%;height:100%;border:none;display:block;}
+        .status{
+            position:fixed;top:10px;left:10px;background:rgba(0,0,0,0.8);
+            color:#0f0;padding:8px 14px;border-radius:8px;z-index:9999;
+            font-family:monospace;font-size:14px;
+        }
+        .btn{
+            position:fixed;bottom:20px;left:50%;transform:translateX(-50%);
+            background:#4285f4;color:white;border:none;padding:12px 28px;
+            border-radius:50px;font-size:16px;z-index:9999;
+            box-shadow:0 4px 15px rgba(0,0,0,0.4);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="status" id="status">Cargando Google en puerto 6769...</div>
+    <iframe id="google" src="https://www.google.com/webhp?igu=1" allowfullscreen></iframe>
+    <button class="btn" onclick="recargar()">🔄 Recargar Google</button>
+
+    <script>
+        const iframe = document.getElementById('google');
+        const status = document.getElementById('status');
+        let index = 0;
+        const urls = [
+            "https://www.google.com/webhp?igu=1",
+            "https://www.google.com",
+            "https://google.com",
+            "https://www.google.com/webhp?hl=es"
+        ];
+
+        function recargar() {
+            status.textContent = "Recargando...";
+            status.style.color = "#ff0";
+            index = (index + 1) % urls.length;
+            iframe.src = urls[index];
+        }
+
+        iframe.onload = () => {
+            status.textContent = "✅ Google cargado (Puerto 6769)";
+            status.style.color = "#0f0";
+        };
+
+        iframe.onerror = () => {
+            status.textContent = "❌ Error - Probando otro...";
+            recargar();
+        };
+
+        window.recargarGoogle = recargar;
+        window.cambiarURL = (url) => iframe.src = url;
+
+        console.log("%c🌐 Google Full listo en puerto 6769 - Delta Executor compatible", "color:#4285f4;font-size:18px");
+    </script>
+</body>
+</html>
